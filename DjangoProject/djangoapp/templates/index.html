@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Введите информацию о книге:</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{form}}
+        <p></p><input type="submit" value="Отправить">
+        <p></p><a href='{% url 'filter' %}'>Показать фильтры</a>
+    </form>
+    <h1>KNIGI</h1>
+    <a href="{% url 'book_create' %}">Добавить</a>
+    <a href="{% url 'book_update' book.pk %}">Изменить</a>
+    <a href="{% url 'book_delete' book.pk %}">Удалить</a>
+</body>
+</html>
